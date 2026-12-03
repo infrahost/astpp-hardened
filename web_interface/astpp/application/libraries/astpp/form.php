@@ -732,7 +732,7 @@ class Form {
 
 			$logintype = $this->CI->session->userdata('logintype');
 
-			$Actionkey = astpp_array_search (gettext('Action'),array_column ( $grid_fields, 0 ) );
+			$Actionkey = astpp_array_search (gettext('Action'),(is_array($grid_fields) ? array_column ( $grid_fields, 0 ) : NULL) ); // PHP8: array_column() on null is a TypeError; PHP 7 returned NULL
 			// if ($Actionkey == '') {
 			// 	$Actionkey = array_search ('action',array_column ( $grid_fields, 0 ) );
 			// }

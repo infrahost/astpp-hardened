@@ -37,7 +37,7 @@ class CI_DB_mysqli_result extends CI_DB_result {
 	 */
 	function num_rows()
 	{
-		return @mysqli_num_rows($this->result_id);
+		return ($this->result_id instanceof mysqli_result) ? mysqli_num_rows($this->result_id) : NULL; // PHP8: a query without result set gives TRUE, mysqli_* throws a TypeError on it; PHP 7 warned and returned NULL
 	}
 
 	// --------------------------------------------------------------------
@@ -50,7 +50,7 @@ class CI_DB_mysqli_result extends CI_DB_result {
 	 */
 	function num_fields()
 	{
-		return @mysqli_num_fields($this->result_id);
+		return ($this->result_id instanceof mysqli_result) ? mysqli_num_fields($this->result_id) : NULL; // PHP8: a query without result set gives TRUE, mysqli_* throws a TypeError on it; PHP 7 warned and returned NULL
 	}
 
 	// --------------------------------------------------------------------
@@ -66,7 +66,7 @@ class CI_DB_mysqli_result extends CI_DB_result {
 	function list_fields()
 	{
 		$field_names = array();
-		while ($field = mysqli_fetch_field($this->result_id))
+		while ($this->result_id instanceof mysqli_result && ($field = mysqli_fetch_field($this->result_id))) // PHP8: a query without result set gives TRUE, mysqli_* throws a TypeError on it; PHP 7 warned and returned NULL
 		{
 			$field_names[] = $field->name;
 		}
@@ -87,7 +87,7 @@ class CI_DB_mysqli_result extends CI_DB_result {
 	function field_data()
 	{
 		$retval = array();
-		while ($field = mysqli_fetch_object($this->result_id))
+		while ($this->result_id instanceof mysqli_result && ($field = mysqli_fetch_object($this->result_id))) // PHP8: a query without result set gives TRUE, mysqli_* throws a TypeError on it; PHP 7 warned and returned NULL
 		{
 			preg_match('/([a-zA-Z]+)(\(\d+\))?/', $field->Type, $matches);
 
@@ -137,7 +137,7 @@ class CI_DB_mysqli_result extends CI_DB_result {
 	 */
 	function _data_seek($n = 0)
 	{
-		return mysqli_data_seek($this->result_id, $n);
+		return ($this->result_id instanceof mysqli_result) ? mysqli_data_seek($this->result_id, $n) : NULL; // PHP8: a query without result set gives TRUE, mysqli_* throws a TypeError on it; PHP 7 warned and returned NULL
 	}
 
 	// --------------------------------------------------------------------
@@ -152,7 +152,7 @@ class CI_DB_mysqli_result extends CI_DB_result {
 	 */
 	function _fetch_assoc()
 	{
-		return mysqli_fetch_assoc($this->result_id);
+		return ($this->result_id instanceof mysqli_result) ? mysqli_fetch_assoc($this->result_id) : NULL; // PHP8: a query without result set gives TRUE, mysqli_* throws a TypeError on it; PHP 7 warned and returned NULL
 	}
 
 	// --------------------------------------------------------------------
@@ -167,7 +167,7 @@ class CI_DB_mysqli_result extends CI_DB_result {
 	 */
 	function _fetch_object()
 	{
-		return mysqli_fetch_object($this->result_id);
+		return ($this->result_id instanceof mysqli_result) ? mysqli_fetch_object($this->result_id) : NULL; // PHP8: a query without result set gives TRUE, mysqli_* throws a TypeError on it; PHP 7 warned and returned NULL
 	}
 
 }
