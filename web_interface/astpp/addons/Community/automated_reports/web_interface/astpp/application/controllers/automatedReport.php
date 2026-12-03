@@ -85,7 +85,7 @@ class AutomatedReport extends MX_Controller {
 					$select_where = $json_data_value['select_where'];
 					foreach ($select_where as $select_where_key => $select_where_value) {
 						$where[$select_where_key] = $select_where_value;
-						if (strpos($select_where_value, '_') !== false && !is_array($select_where_value)) {
+						if (!is_array($select_where_value) && strpos($select_where_value, '_') !== false) { // PHP8: strpos() on an array is a TypeError, check is_array() first (same result as in PHP 7)
 							$explode_key =  explode('_',$select_where_value);
 							// 1 = String, 2 = Integer
 							if($explode_key[1] == 1 ){
