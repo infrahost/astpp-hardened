@@ -241,7 +241,7 @@ macOS-Dateien, Duplikate, die sich nur in Gross-/Kleinschreibung unterschieden.
 - **Quellcode-Angebot (AGPL §13):** Nutzer, die die veränderte Version über das Netz verwenden,
   müssen den Quellcode dieser Version beziehen können. Die Fusszeile jeder Seite und die
   Login-Seite verlinken ihn („Source code“): standardmässig das öffentliche Repository des Forks
-  (`https://github.com/infrahost-ch/astpp-hardened`), sonst `source_url` in `astpp-config.conf`.
+  (`https://github.com/infrahost/astpp-hardened`), sonst `source_url` in `astpp-config.conf`.
   Wer den Code ändert, lässt `source_url` auf den Quellcode seiner Version zeigen.
 - Statische eigene Dateien (CSS, JS, Logos) werden vom Browser bei jeder Nutzung revalidiert, damit
   ein Deploy sofort sichtbar ist; nach der Umstellung einmal hart neu laden (Strg+F5).

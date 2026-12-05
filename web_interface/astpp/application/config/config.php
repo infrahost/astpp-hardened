@@ -257,7 +257,7 @@ $config ['csp'] = isset ( $astpp_config ['csp'] ) ? strtolower ( trim ( ( string
 // ASTPP fork: source code offer (GNU AGPL v3 section 13), linked in the footers of the web interface
 // and the login page. Whoever runs a modified version sets source_url in astpp-config.conf to the
 // source of that version. Empty, missing or not an http(s) URL: the public repository of this fork.
-$config ['source_url'] = (isset ( $astpp_config ['source_url'] ) && preg_match ( '#^https?://[^\s"\'<>]+$#i', trim ( ( string ) $astpp_config ['source_url'] ) )) ? trim ( ( string ) $astpp_config ['source_url'] ) : 'https://github.com/infrahost-ch/astpp-hardened';
+$config ['source_url'] = (isset ( $astpp_config ['source_url'] ) && preg_match ( '#^https?://[^\s"\'<>]+$#i', trim ( ( string ) $astpp_config ['source_url'] ) )) ? trim ( ( string ) $astpp_config ['source_url'] ) : 'https://github.com/infrahost/astpp-hardened';
 
 // HARDENING/PRIVACY: vendor telemetry endpoint removed (was https://dcoll.inextrix.com)
 $config['data'] = '';

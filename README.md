@@ -95,7 +95,7 @@ Requirements:
 As root:
 
 ```bash
-git clone https://github.com/infrahost-ch/astpp-hardened.git /root/astpp
+git clone https://github.com/infrahost/astpp-hardened.git /root/astpp
 ```
 
 ```bash
